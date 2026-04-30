@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 40 - Student Progress Report</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Class Progress Report System</h1>
+            <p>Grade 12 Science - 40 Students | 3 Terms | 4 Subjects</p>
+        </header>
+
+        <!-- Tab Navigation -->
+        <div class="tabs">
+            <button class="tab active" data-tab="addStudent">Add Students</button>
+            <button class="tab" data-tab="enterMarks">Enter Marks</button>
+            <button class="tab" data-tab="viewResults">View Results</button>
+            <button class="tab" data-tab="reportCard">Report Cards</button>
+        </div>
+
+        <!-- Tab 1: Add Student -->
+        <div class="tab-content active" id="addStudent">
+            <div class="card">
+                <h2>Add New Student</h2>
+                <form id="studentForm">
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label>Roll No:</label>
+                            <input type="number" id="rollNo" min="1" max="40" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Student Name:</label>
+                            <input type="text" id="studentName" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Add Student</button>
+                    </div>
+                </form>
+                <div class="student-count">
+                    Students Added: <strong id="studentCount">0</strong> / 40
+                </div>
+                <div class="student-list" id="studentList"></div>
+            </div>
+        </div>
+
+        <!-- Tab 2: Enter Marks -->
+        <div class="tab-content" id="enterMarks">
+            <div class="card">
+                <h2>Enter Term Marks</h2>
+                <div class="controls-row">
+                    <div class="input-group">
+                        <label>Select Student:</label>
+                        <select id="selectStudent"></select>
+                    </div>
+                    <div class="input-group">
+                        <label>Select Term:</label>
+                        <select id="selectTerm">
+                            <option value="term1">Term 1</option>
+                            <option value="term2">Term 2</option>
+                            <option value="term3">Term 3</option>
+                        </select>
+                    </div>
+                </div>
+
+                <form id="marksForm">
+                    <div class="marks-grid">
+                        <div class="input-group">
+                            <label>Physics:</label>
+                            <input type="number" id="physics" min="0" max="100" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Maths:</label>
+                            <input type="number" id="maths" min="0" max="100" required>
+                        </div>
+                        <div class="input-group">
+                            <label>ICT:</label>
+                            <input type="number" id="ict" min="0" max="100" required>
+                        </div>
+                        <div class="input-group">
+                            <label>English:</label>
+                            <input type="number" id="english" min="0" max="100" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">Save Marks</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Tab 3: View Results -->
+        <div class="tab-content" id="viewResults">
+            <div class="card">
+                <h2>Class Results - Ranked</h2>
+                <div class="controls-row">
+                    <div class="input-group">
+                        <label>Filter by Term:</label>
+                        <select id="filterTerm">
+                            <option value="all">All Terms Average</option>
+                            <option value="term1">Term 1</option>
+                            <option value="term2">Term 2</option>
+                            <option value="term3">Term 3</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Search Student:</label>
+                        <input type="text" id="searchStudent" placeholder="Type name...">
+                    </div>
+                </div>
+
+                <div class="class-stats">
+                    <div class="stat-box">
+                        <span>Class Average</span>
+                        <strong id="classAverage">0</strong>
+                    </div>
+                    <div class="stat-box">
+                        <span>Highest</span>
+                        <strong id="highestMark">0</strong>
+                    </div>
+                    <div class="stat-box">
+                        <span>Lowest</span>
+                        <strong id="lowestMark">0</strong>
+                    </div>
+                    <div class="stat-box">
+                        <span>Pass Rate</span>
+                        <strong id="passRate">0%</strong>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table id="resultsTable">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Roll No</th>
+                                <th>Name</th>
+                                <th>Physics</th>
+                                <th>Maths</th>
+                                <th>ICT</th>
+                                <th>English</th>
+                                <th>Total</th>
+                                <th>Average</th>
+                                <th>Grade</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 4: Report Card -->
+        <div class="tab-content" id="reportCard">
+            <div class="card">
+                <h2>Individual Report Card</h2>
+                <div class="input-group">
+                    <label>Select Student:</label>
+                    <select id="reportStudent"></select>
+                    <button id="generateReport" class="btn-primary">Generate Report</button>
+                </div>
+
+                <div id="reportCardDisplay" style="display: none;"></div>
+            </div>
+        </div>
+
+        <footer>
+            <button id="exportData" class="btn-secondary">Export All Data</button>
+            <button id="clearData" class="btn-danger">Clear All Data</button>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
